@@ -63,3 +63,9 @@ java -jar build/libs/chronicle-1.0.0.jar search 2026-01-02
 Дата задаётся в формате `YYYY-MM-DD`. Поиск читает активный журнал,
 сопоставляет дату UTC и сохраняет порядок записей. Архивы не включаются.
 Неверная дата или повреждённая запись приводят к сообщению об ошибке.
+
+## Пример использования команды list с параметром limit
+
+```sh
+java -Dchronicle.file=incident.txt -jar build/libs/chronicle-1.0.0.jar list --limit 5
+```
