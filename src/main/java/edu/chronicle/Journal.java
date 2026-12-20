@@ -55,11 +55,25 @@ public final class Journal {
     }
 
     public List<String> list() throws IOException {
+        return list(Integer.MAX_VALUE);
+    }
+
+    public List<String> list(int limit) throws IOException {
         if (!Files.exists(file)) {
             return Collections.emptyList();
         }
-        List<String> lines = Files.readAllLines(file, StandardCharsets.UTF_8);
-        return Collections.unmodifiableList(lines);
+
+        List<String> allLines = Files.readAllLines(file, StandardCharsets.UTF_8);
+
+        if (allLines.isEmpty()) {
+            return Collections.emptyList();
+        }
+
+        int size = allLines.size();
+        int fromIndex = Math.max(0, size - limit);
+
+        List<String> result = new ArrayList<>(allLines.subList(fromIndex, size));
+        return Collections.unmodifiableList(result);
     }
 
     public List<String> search(LocalDate date) throws IOException {
